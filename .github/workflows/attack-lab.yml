@@ -1,0 +1,23 @@
+name: Attack Regression Lab
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  attack-lab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ipamp-demo/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: pip install -r requirments.txt
+      - name: Secure mode must block every attack
+        run: python -m app.attack_lab secure
+      - name: Vuln mode must let every attack succeed
+        run: python -m app.attack_lab vuln
